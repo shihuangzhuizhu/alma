@@ -47,6 +47,11 @@ func (a *App) webDownloadArtFile(s *artState, p string) {
 	if s == nil {
 		s = a.artS()
 	}
+	// The artifacts dock can disappear between the click event and this
+	// action.  In that window there is no client to build a download URL with.
+	if s == nil {
+		return
+	}
 	cl := s.extCl(a)
 	href, name := webWorkspaceDownloadURL(cl, s.wsID, s.wsPath, p)
 	if href == "" {

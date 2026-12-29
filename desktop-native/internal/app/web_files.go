@@ -47,7 +47,7 @@ func (a *App) webDownloadArtFile(s *artState, p string) {
 	if s == nil {
 		s = a.artS()
 	}
-	cl := s.cl(a)
+	cl := s.extCl(a)
 	href, name := webWorkspaceDownloadURL(cl, s.wsID, s.wsPath, p)
 	if href == "" {
 		return
